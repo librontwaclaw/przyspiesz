@@ -218,7 +218,6 @@
 <body>
 
     <h2>Ruch Przyspieszony</h2>
-    <div class="footer">© Wacław Libront • Bobowa 2026</div><br>
     <div class="config-box">
         <label for="nrSlider">Wybierz swój numer z dziennika:</label>
         <div class="slider-container">
@@ -243,9 +242,14 @@
             <div class="road-lines" id="roadLines"></div>
         </div>
     </div>
-
+	<div> Wciśnij START - pojazd przyspiesza.<br>
+		Wciśnij przycisk jeszcze 10 razy, <br>
+		aby zmierzyć drogę i czas.
+	</div>
     <button class="start-btn" id="actionBtn" onclick="handleButtonClick()">START</button>
-    <div class="counter-text" id="clickCounter"></div>
+    <div class="footer">© Wacław Libront • Bobowa 2026</div><br>
+    
+	<div class="counter-text" id="clickCounter"></div>
 
     <div class="table-container" id="resultsContainer">
         <h3>Wyniki pomiarów w ruchu przyspieszonym</h3>
