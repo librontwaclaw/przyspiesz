@@ -214,6 +214,18 @@
             transition: background 0.2s;
         }
         .reset-btn:hover { background: #95a5a6; }
+		.copy-btn {
+            padding: 10px 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #2ecc71; }
     </style>
 </head>
 <body>
@@ -265,7 +277,8 @@
                 <!-- Wiersze generowane dynamicznie -->
             </tbody>
         </table>
-        <button class="reset-btn" onclick="resetLab()">Zresetuj układ i spróbuj ponownie</button>
+        <button class="copy-btn" id="copyBtn" onclick="copyTableToClipboard()">Skopiuj dane do Excela</button>
+		<button class="reset-btn" onclick="resetLab()">Zresetuj układ i spróbuj ponownie</button>
     </div>
 
     <script>
@@ -418,6 +431,25 @@
             cancelAnimationFrame(animationFrameId);
             startTime = null;
             initLab();
+        }
+		function copyTableToClipboard() {
+            let textToCopy = "czas [s]\tdroga [m]\n";
+            measurements.forEach(m => {
+                const timeStr = m.time.toFixed(2).replace('.', ',');
+                const distStr = m.distance.toFixed(2).replace('.', ',');
+                textToCopy += `${timeStr}\t${distStr}\n`;
+            });
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                copyBtn.innerText = "✓ Skopiowano!";
+                copyBtn.style.background = "#2ecc71";
+                setTimeout(() => {
+                    copyBtn.innerText = "Skopiuj dane do Excela";
+                    copyBtn.style.background = "#27ae60";
+                }, 3000);
+            }).catch(err => {
+                alert("Nie udało się skopiować automatycznie. Zaznacz tabelę ręcznie.");
+            });
         }
 
         // Pierwsze uruchomienie przy załadowaniu strony
