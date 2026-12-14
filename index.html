@@ -3,283 +3,611 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratorium Fizyczne - Ruch Przyspieszony</title>
+    <title>Laboratorium Fizyczne – Ruch Przyspieszony</title>
     <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent: #ea580c;
+            --accent-hover: #c2410c;
+            --accent-soft: #fff7ed;
+            --primary-dark: #1e293b;
+            --success: #16a34a;
+            --success-hover: #15803d;
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 0px;
-            background-color: #f9f9f9;
-            color: #333;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            margin: 0;
+            padding: 24px 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lab-wrapper {
+            width: 100%;
+            max-width: 720px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        /* Nagłówek aplikacji */
+        .lab-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 22px 28px;
             text-align: center;
+            border-bottom: 3px solid var(--accent);
         }
-        h2 {
-            margin-bottom: 20px;
+
+        .lab-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fdba74;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
         }
+
+        .lab-header h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .lab-content {
+            padding: 24px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Panel wyboru numeru z dziennika */
         .config-box {
-            background: #fff;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 10px;
         }
-        label {
-            font-weight: bold;
-            font-size: 1.1em;
+
+        .config-box label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
         }
+
         .slider-container {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 18px;
             width: 100%;
-            max-width: 400px;
+            max-width: 460px;
         }
+
         input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
             flex-grow: 1;
+            height: 8px;
+            background: #cbd5e1;
+            border-radius: 999px;
+            outline: none;
             cursor: pointer;
         }
-        .nr-val {
-            font-size: 2.3em;
-            font-weight: bold;
-            color: #e67e22;
-            min-width: 30px;
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
         }
-        
-        /* Laboratorium - Animacja drogi i auta */
-        .track-container {
-            background: #f0f3f4;
-            padding: 10px 10px;
-            border-radius: 8px;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
-            margin-bottom: 25px;
-            position: relative;
-            overflow: hidden;
-            height: 100px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: var(--accent-hover);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.45);
+            cursor: pointer;
+        }
+
+        .nr-val {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid #fed7aa;
+            min-width: 58px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Główny układ: po lewej tor + instrukcja, po prawej przycisk */
+        .experiment-stage {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
             align-items: center;
         }
-        .status-text {
 
-            font-size: 2.3em;
-            font-weight: bold;
-            font-family: monospace;
-            z-index: 2;
-            background: rgba(240, 243, 244, 0.8);
-            padding: 2px 8px;
-            border-radius: 4px;
+        .stage-left {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
         }
-        
-        /* Ruchome podłoże */
+
+        /* Tor pomiarowy i animacja */
+        .track-container {
+            width: 100%;
+            height: 136px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            background: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.15) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.15) 1px, transparent 1px),
+                linear-gradient(180deg, #e0f2fe 0%, #f8fafc 68%);
+            background-size: 24px 24px, 24px 24px, 100% 100%;
+            box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Cyfrowy stoper */
+        .status-text {
+            margin-top: 12px;
+            font-size: 1.85rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-variant-numeric: tabular-nums;
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(4px);
+            padding: 4px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(203, 213, 225, 0.9);
+            box-shadow: var(--shadow-sm);
+            z-index: 4;
+            letter-spacing: -0.02em;
+        }
+
+        /* Ruchoma jezdnia */
         .road-environment {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 40px;
-            background: #555;
+            height: 42px;
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            border-top: 3px solid #94a3b8;
             overflow: hidden;
         }
+
         .road-lines {
             position: absolute;
             top: 18px;
             left: 0;
             width: 200%;
             height: 4px;
-            background: repeating-linear-gradient(90deg, #fff, #fff 20px, transparent 20px, transparent 40px);
+            background: repeating-linear-gradient(
+                90deg,
+                #f8fafc 0px,
+                #f8fafc 22px,
+                transparent 22px,
+                transparent 40px
+            );
+            opacity: 0.9;
         }
 
-        /* Większy samochód (nieruchomy na środku) */
+        /* Dopracowany samochód */
         .car {
             position: absolute;
-            bottom: 22px;
+            bottom: 24px;
             left: 50%;
-            width: 70px;
-            height: 32px;
-            background: #cc2929;
-            border-radius: 6px 12px 4px 4px;
+            width: 84px;
+            height: 30px;
+            background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            border-radius: 8px 16px 5px 5px;
             transform: translateX(-50%);
             z-index: 3;
-            box-shadow: 0 4px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+            border: 1px solid #991b1b;
         }
-        /* Szyby samochodu */
+
+        /* Kabina i szyby */
         .car::before {
             content: '';
             position: absolute;
-            top: -14px;
-            left: 15px;
-            width: 35px;
-            height: 15px;
-            background: #aadaff;
-            border-radius: 12px 12px 0 0;
-            border: 2px solid #cc2929;
+            top: -15px;
+            left: 16px;
+            width: 44px;
+            height: 16px;
+            background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
+            border-radius: 12px 14px 0 0;
+            border: 2.5px solid #dc2626;
+            border-bottom: none;
             box-sizing: border-box;
         }
+
+        /* Reflektor przedni */
+        .car::after {
+            content: '';
+            position: absolute;
+            right: -1px;
+            top: 8px;
+            width: 5px;
+            height: 8px;
+            background: #fef08a;
+            border-radius: 2px 4px 4px 2px;
+            box-shadow: 4px 0 10px rgba(254, 240, 138, 0.9);
+        }
+
         .car-wheels {
             position: absolute;
             bottom: -10px;
             left: 0;
             width: 100%;
             display: flex;
-            justify-content: space-around;
-            padding: 0 6px;
-            box-sizing: border-box;
-        }
-        .wheel {
-            width: 18px;
-            height: 18px;
-            background: #222;
-            border-radius: 50%;
-            border: 2px dashed #999; /* Linie przerywane pokazujące obrót */
-            box-sizing: border-box;
+            justify-content: space-between;
+            padding: 0 10px;
         }
 
-        /* Pomarańczowy okrągły przycisk */
-        .start-btn {
-            width: 200px;
-            height: 200px;
+        .wheel {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #cbd5e1 28%, #1e293b 32%, #0f172a 100%);
             border-radius: 50%;
-            background-color: #e67e22;
-            border: 4px solid #d35400;
-            color: white;
-            font-size: 2.2em;
-            font-weight: bold;
+            border: 2px dashed #94a3b8;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        /* Instrukcja dla ucznia */
+        .instruction-banner {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            color: #334155;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-align: left;
+            width: 100%;
+        }
+
+        /* Przycisk pomiarowy z boku */
+        .stage-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-ring {
+            padding: 9px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e2e8f0, #f8fafc);
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08);
+        }
+
+        .start-btn {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f97316 0%, #ea580c 60%, #c2410c 100%);
+            border: 4px solid #ffffff;
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
             cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+            box-shadow: 
+                0 12px 24px -6px rgba(234, 88, 12, 0.5),
+                inset 0 2px 4px rgba(255, 255, 255, 0.35);
             outline: none;
-            transition: transform 0.05s, background-color 0.2s;
-            margin: 15px auto;
-            display: block;
+            transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
-        .start-btn:active {
-            transform: scale(0.93);
-            background-color: #d35400;
+
+        .start-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 16px 28px -6px rgba(234, 88, 12, 0.55),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
         }
+
+        .start-btn:active:not(:disabled) {
+            transform: scale(0.94);
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.4);
+        }
+
         .start-btn:disabled {
-            background-color: #bdc3c7;
-            border-color: #95a5a6;
+            background: linear-gradient(145deg, #94a3b8, #64748b);
+            box-shadow: none;
             cursor: not-allowed;
             transform: none;
+            font-size: 1.55rem;
         }
 
         .counter-text {
-            font-size: 1.1em;
-            margin: 10px 0;
+            font-size: 0.95rem;
             font-weight: 500;
-            color: #666;
+            color: var(--text-muted);
         }
 
-        /* Tabela wyników pod przyciskiem */
+        /* Tabela wyników */
         .table-container {
-            margin-top: 25px;
+            width: 100%;
+            margin-top: 24px;
             display: none;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            animation: fadeIn 0.35s ease-out;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .table-container h3 {
+            margin: 0 0 16px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .table-wrapper {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
+            font-variant-numeric: tabular-nums;
         }
+
         th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
+            padding: 11px 16px;
             text-align: center;
-            font-size: 1.1em;
+            font-size: 1.05rem;
+            border-bottom: 1px solid var(--border-color);
         }
+
         th {
-            background-color: #f5f5f5;
-            font-weight: bold;
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: lowercase;
+            letter-spacing: 0.02em;
         }
+
+        td {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: #0f172a;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
         tr:nth-child(even) {
-            background-color: #fafafa;
+            background-color: #f8fafc;
         }
+
+        tr:hover td {
+            background-color: var(--accent-soft);
+        }
+
+        .table-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: var(--success);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.22);
+        }
+
+        .copy-btn:hover {
+            background: var(--success-hover);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.99);
+        }
+
         .reset-btn {
-            margin-top: 20px;
-            padding: 10px 20px;
-            background: #7f8c8d;
-            color: white;
+            width: 100%;
+            padding: 12px 20px;
+            background: var(--primary-dark);
+            color: #ffffff;
             border: none;
-            border-radius: 4px;
-            font-size: 1em;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
-        .reset-btn:hover { background: #95a5a6; }
-		.copy-btn {
-            padding: 10px 20px;
-            background: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 1em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s;
+
+        .reset-btn:hover {
+            background: #334155;
         }
-        .copy-btn:hover { background: #2ecc71; }
+
+        .reset-btn:active {
+            transform: scale(0.99);
+        }
+
+        .footer {
+            margin-top: 18px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Responsywność na mniejsze ekrany */
+        @media (max-width: 600px) {
+            .lab-content {
+                padding: 20px 18px 24px;
+            }
+
+            .experiment-stage {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .instruction-banner {
+                text-align: center;
+            }
+
+            .start-btn {
+                width: 156px;
+                height: 156px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <h2>Ruch Przyspieszony</h2>
-    <div class="config-box">
-        <label for="nrSlider">Wybierz swój numer z dziennika:</label>
-        <div class="slider-container">
-            <input type="range" id="nrSlider" min="1" max="40" value="11" oninput="updateNr(this.value)">
-            <span class="nr-val" id="nrDisplay">11</span>
-        </div>
-    </div>
+    <div class="lab-wrapper">
+        <header class="lab-header">
+            <h2>Ruch Przyspieszony</h2>
+        </header>
 
-    <div class="track-container">
-        <div class="status-text" id="liveTime">0,00 s</div>
-        
-        <!-- Nieruchome auto -->
-        <div class="car">
-            <div class="car-wheels">
-                <div class="wheel" id="wheel1"></div>
-                <div class="wheel" id="wheel2"></div>
+        <main class="lab-content">
+            <div class="config-box">
+                <label for="nrSlider">Wybierz swój numer z dziennika:</label>
+                <div class="slider-container">
+                    <input type="range" id="nrSlider" min="1" max="40" value="11" oninput="updateNr(this.value)">
+                    <span class="nr-val" id="nrDisplay">11</span>
+                </div>
             </div>
-        </div>
 
-        <!-- Przesuwające się elementy drogi -->
-        <div class="road-environment">
-            <div class="road-lines" id="roadLines"></div>
-        </div>
-    </div>
-	<div> Wciśnij START - pojazd przyspiesza.<br>
-		Wciśnij przycisk jeszcze 10 razy, <br>
-		aby zmierzyć drogę i czas.
-	</div>
-    <button class="start-btn" id="actionBtn" onclick="handleButtonClick()">START</button>
-    <div class="footer">© Wacław Libront • Bobowa 2026</div><br>
-    
-	<div class="counter-text" id="clickCounter"></div>
+            <div class="experiment-stage">
+                <div class="stage-left">
+                    <div class="track-container">
+                        <div class="status-text" id="liveTime">0,00 [s]</div>
+                        
+                        <!-- Nieruchome auto -->
+                        <div class="car">
+                            <div class="car-wheels">
+                                <div class="wheel" id="wheel1"></div>
+                                <div class="wheel" id="wheel2"></div>
+                            </div>
+                        </div>
 
-    <div class="table-container" id="resultsContainer">
-        <h3>Wyniki pomiarów w ruchu przyspieszonym</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>czas [s]</th>
-                    <th>droga [m]</th>
-                </tr>
-            </thead>
-            <tbody id="resultsTableBody">
-                <!-- Wiersze generowane dynamicznie -->
-            </tbody>
-        </table>
-        <button class="copy-btn" id="copyBtn" onclick="copyTableToClipboard()">Skopiuj dane do Excela</button>
-		<button class="reset-btn" onclick="resetLab()">Zresetuj układ i spróbuj ponownie</button>
+                        <!-- Przesuwające się elementy drogi -->
+                        <div class="road-environment">
+                            <div class="road-lines" id="roadLines"></div>
+                        </div>
+                    </div>
+
+                    <div class="instruction-banner">
+                        Wciśnij <strong>START</strong> – pojazd przyspiesza. <br>Wciśnij przycisk jeszcze <strong>10 razy</strong>, aby zmierzyć drogę i czas.
+                    </div>
+                </div>
+
+                <div class="stage-right">
+                    <div class="btn-ring">
+                        <button class="start-btn" id="actionBtn" onclick="handleButtonClick()">START</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="counter-text" id="clickCounter"></div>
+
+            <div class="table-container" id="resultsContainer">
+                <h3>Wyniki pomiarów w ruchu przyspieszonym</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>czas [s]</th>
+                                <th>droga [m]</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Wiersze generowane dynamicznie -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-actions">
+                    <button class="copy-btn" id="copyBtn" onclick="copyTableToClipboard()">Skopiuj dane do Excela</button>
+                    <button class="reset-btn" onclick="resetLab()">Zresetuj układ i spróbuj ponownie</button>
+                </div>
+            </div>
+        </main>
     </div>
+
+    <div class="footer">© Wacław Libront • Bobowa 2026</div>
 
     <script>
         let nr = 11;
@@ -306,6 +634,7 @@
         const wheel2 = document.getElementById('wheel2');
         const resultsContainer = document.getElementById('resultsContainer');
         const resultsTableBody = document.getElementById('resultsTableBody');
+        const copyBtn = document.getElementById('copyBtn');
 
         function initLab() {
             nr = parseInt(nrSlider.value);
@@ -313,7 +642,7 @@
             acceleration = 5 + nr * 0.5;
             
             liveTime.innerText = "0,00 [s]";
-            //clickCounter.innerText = `Pomiar: 0`;
+            // clickCounter.innerText = `Pomiar: 0`;
             actionBtn.innerText = "START";
             actionBtn.disabled = false;
             resultsContainer.style.display = "none";
@@ -341,7 +670,7 @@
                 // START eksperymentu
                 startTime = now;
                 lastTimestamp = now;
-                actionBtn.innerText = "1"//`${clickCount}`
+                actionBtn.innerText = "1";
                
                 // Zapisujemy punkt zero na start listy pomiarowej
                 measurements.push({ time: 0, distance: 0 });
@@ -377,7 +706,6 @@
                 
                 animationFrameId = requestAnimationFrame(animate);
                 clickCount++;
-                //clickCounter.innerText = `Pomiar: ${clickCount-1}`;
                 return;
             }
 
@@ -392,9 +720,8 @@
             });
 
             clickCount++;
-            //clickCounter.innerText = `Pomiar: ${clickCount-1}`;
-			actionBtn.innerText = `${clickCount}`
-			
+            actionBtn.innerText = `${clickCount}`;
+            
             if (clickCount > maxClicks) {
                 // Zakończenie serii pomiarów po zebraniu 11 pozycji typu KLIK
                 cancelAnimationFrame(animationFrameId);
@@ -432,7 +759,8 @@
             startTime = null;
             initLab();
         }
-		function copyTableToClipboard() {
+
+        function copyTableToClipboard() {
             let textToCopy = "czas [s]\tdroga [m]\n";
             measurements.forEach(m => {
                 const timeStr = m.time.toFixed(2).replace('.', ',');
@@ -442,10 +770,10 @@
             
             navigator.clipboard.writeText(textToCopy).then(() => {
                 copyBtn.innerText = "✓ Skopiowano!";
-                copyBtn.style.background = "#2ecc71";
+                copyBtn.style.background = "#22c55e";
                 setTimeout(() => {
                     copyBtn.innerText = "Skopiuj dane do Excela";
-                    copyBtn.style.background = "#27ae60";
+                    copyBtn.style.background = "";
                 }, 3000);
             }).catch(err => {
                 alert("Nie udało się skopiować automatycznie. Zaznacz tabelę ręcznie.");
